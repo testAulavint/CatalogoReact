@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ProdCadaster from "./components/form.jsx";
 
 function App() {
@@ -8,8 +8,6 @@ function App() {
   const [name, setName] = useState(""); //usestate para uso de formulario
   const [price, setPrice] = useState(""); //usestate para uso de formulario
 
-  //evento de clique
-
   const hendlersubmit = (e) => {
     e.preventDefault(); //nao recarrega a página
 
@@ -18,7 +16,16 @@ function App() {
       preco: price,
     }; //criando o objeto
 
-    console.log(produto); //saída do objeto
+    const saveProduct = JSON.stringify(produto);
+
+    fetch("http://localhost:3000/produtos", {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: saveProduct,
+    });
   }; //fechamento do evento de clique
   return (
     <>

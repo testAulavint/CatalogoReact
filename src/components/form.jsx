@@ -16,7 +16,7 @@ function ProdCadaster({ hendlersubmit, name, setName, price, setPrice }) {
         onChange={(e) => setPrice(e.target.value)}
       />
 
-      <button type="submit">clique</button>
+      <button type="submit" >clique</button>
     </form>
   );
 }

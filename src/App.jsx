@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import ProdCadaster from "./components/form.jsx";
+import ViewTela from "./components/mostrarTela.jsx";
 
 function App() {
   //uso do usestate para variaveis controlaveis
@@ -8,7 +9,34 @@ function App() {
   const [name, setName] = useState(""); //usestate para uso de formulario
   const [price, setPrice] = useState(""); //usestate para uso de formulario
 
-  const hendlersubmit = (e) => {
+  async function carregarProdutos() {
+    try {
+      const resposta = await fetch("http://localhost:3000/produtos");
+      const dados = await resposta.json();
+
+      if (!dados) {
+        return;
+      }
+
+      setVitrine(dados);
+    } catch (erro) {
+      console.error("Erro ao carregar produtos:", erro);
+    }
+  }
+
+  useEffect(() => {
+    carregarProdutos();
+  }, []);
+
+  async function deletar(id) {
+    await fetch(`http://localhost:3000/produtos/${id}`, {
+      method: "DELETE",
+    });
+
+    setVitrine((produtos) => produtos.filter((produto) => produto.id !== id));
+  }
+
+  const hendlersubmit = async (e) => {
     e.preventDefault(); //nao recarrega a página
 
     const produto = {
@@ -16,19 +44,33 @@ function App() {
       preco: price,
     }; //criando o objeto
 
-    const saveProduct = JSON.stringify(produto);
-
-    fetch("http://localhost:3000/produtos", {
+    const resposta = await fetch("http://localhost:3000/produtos", {
       method: "POST",
 
       headers: {
         "Content-Type": "application/json",
       },
-      body: saveProduct,
+      body: JSON.stringify(produto),
     });
+
+    const produtoCriado = await resposta.json();
+
+    setVitrine((produtos) => [...produtos, produtoCriado]);
+    setName("");
+    setPrice("");
   }; //fechamento do evento de clique
   return (
     <>
+      <ul>
+        {vitrine.map((e) => (
+          <ViewTela
+            key={e.id ?? e.nome}
+            nome={e.nome}
+            preco={e.preco}
+            onDelete={() => deletar(e.id)}
+          />
+        ))}
+      </ul>
       <ProdCadaster
         hendlersubmit={hendlersubmit}
         name={name}

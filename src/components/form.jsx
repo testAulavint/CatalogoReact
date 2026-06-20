@@ -1,8 +1,10 @@
+import "../index.css";
+
 function ProdCadaster({ hendlersubmit, name, setName, price, setPrice }) {
   return (
-    <form id="formulario" onSubmit={hendlersubmit}>
+    <form id="formulario" className="" onSubmit={hendlersubmit}>
       <label>nome</label>
-      <input
+      <input className=""
         value={name}
         onChange={(e) => setName(e.target.value)}
         type="text"
@@ -16,7 +18,7 @@ function ProdCadaster({ hendlersubmit, name, setName, price, setPrice }) {
         onChange={(e) => setPrice(e.target.value)}
       />
 
-      <button type="submit" >clique</button>
+      <button type="submit">clique</button>
     </form>
   );
 }

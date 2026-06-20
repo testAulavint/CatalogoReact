@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import ProdCadaster from "./components/form.jsx";
 import ViewTela from "./components/mostrarTela.jsx";
+import Header from "./components/header.jsx";
 
 function App() {
   //uso do usestate para variaveis controlaveis
   const [vitrine, setVitrine] = useState([]); //mostrar em tela
+  const [loading, setLoading] = useState(true); //mostrar em tela
 
   const [name, setName] = useState(""); //usestate para uso de formulario
   const [price, setPrice] = useState(""); //usestate para uso de formulario
@@ -25,7 +27,10 @@ function App() {
   }
 
   useEffect(() => {
-    carregarProdutos();
+    setTimeout(() => {
+      carregarProdutos();
+      setLoading(false);
+    }, 1000);
   }, []);
 
   async function deletar(id) {
@@ -61,6 +66,8 @@ function App() {
   }; //fechamento do evento de clique
   return (
     <>
+    <Header />
+      {loading ? "Carregando..." : carregarProdutos}
       <ul>
         {vitrine.map((e) => (
           <ViewTela

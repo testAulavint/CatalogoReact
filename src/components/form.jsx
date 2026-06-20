@@ -2,7 +2,7 @@ import "../index.css";
 
 function ProdCadaster({ hendlersubmit, name, setName, price, setPrice }) {
   return (
-    <form id="formulario" className="" onSubmit={hendlersubmit}>
+    <form id="formulario" className="hidden" onSubmit={hendlersubmit}>
       <label>nome</label>
       <input className=""
         value={name}

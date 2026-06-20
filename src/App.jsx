@@ -38,7 +38,7 @@ function App() {
       method: "DELETE",
     });
 
-    setVitrine((produtos) => produtos.filter((produto) => produto.id !== id));
+    setVitrine((produtos) => produtos.filter((produto) => produto.id !== id)); //função de delete
   }
 
   const hendlersubmit = async (e) => {
@@ -66,12 +66,12 @@ function App() {
   }; //fechamento do evento de clique
   return (
     <>
-    <Header />
+      <Header />
       {loading ? "Carregando..." : carregarProdutos}
       <ul>
         {vitrine.map((e) => (
           <ViewTela
-            key={e.id ?? e.nome}
+            key={e.id}
             nome={e.nome}
             preco={e.preco}
             onDelete={() => deletar(e.id)}

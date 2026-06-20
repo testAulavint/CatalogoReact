@@ -4,13 +4,13 @@ import Button from "./menu";
 function Header() {
   return (
     <>
-      <header className="w-full ">
-        <div className="Responsive flex ml-3 my-3 ">
+      <header className="w-full bg-blue-600 ">
+        <div className="Responsive flex ml-3 my-3 mt-0 text-cyan-200">
           <h1 className="">Lista de Produtos</h1>
           <Button />
         </div>
-        <nav className="w-1/2 mx-auto m-y0 flex justify-center">
-          <ul className="flex gap-x-4 sm: hidden">
+        <nav className="w-1/2 mx-auto my-0 flex justify-center">
+          <ul className=" gap-x-4 hidden sm:flex text-xs">
             <li className="">
               <a href="#">Produtos</a>
             </li>
@@ -21,7 +21,7 @@ function Header() {
           </ul>
         </nav>
       </header>
-      ;
+      
     </>
   );
 }

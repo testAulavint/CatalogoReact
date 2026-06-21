@@ -8,7 +8,7 @@ function ProdCadaster({ hendlersubmit, name, setName, price, setPrice, onCancela
 
   return (
     <>
-      <div className="fixed inset-0 z-40 bg-black/30 backdrop-blur-sm"></div>
+      <div onClick={onCancelar} className="fixed inset-0 z-40 bg-black/30 backdrop-blur-sm"></div>
       <form
         id="formulario"
         className={`bg-amber-50 flex flex-col z-44 fixed bottom-0 h-2/3 rounded-t-2xl w-full p-6

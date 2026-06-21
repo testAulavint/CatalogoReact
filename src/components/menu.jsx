@@ -1,49 +1,50 @@
-import { use, useState } from "react";
+import { useState } from "react";
 import "../index.css";
+import ProdCadaster from "./form";
 
-function Button() {
+function Button({ setPaginaAtual, openOrCloseMenu }) {
   const [menuAberto, setMenuAberto] = useState(false);
   const [opcaoEscolhida, setOpcaoEscolhida] = useState("home");
 
-  const opcoes = ["home", "RegistroProc"];
+  const opcoes = [
+    { nome: "home", valor: "home" },
+    { nome: "RegistarProduto", valor: "registrar" },
+  ];
 
   function abrirOuFecharMenu() {
     setMenuAberto(!menuAberto);
   }
 
-  function escolherOpcao() {
-    setMenuAberto(opcao);
-    setMenuAberto(falso);
-  }
   return (
     <>
       <button
         onClick={abrirOuFecharMenu}
-        className="md:hidden ml-auto text-3xl w-4  mr-4 "
+        className="md:hidden   text-3xl w-4 "
       >
         <img src="../public/img/menu (1).png" alt="" />
       </button>
-
       <div
         onClick={abrirOuFecharMenu}
         className={`fixed inset-0 z-40 bg-black/30 backdrop-blur-sm transition-opacity duration-300 md:hidden ${
           menuAberto ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
-
       <div
         className={`blocMenu md:hidden fixed right-0 top-0 z-50 h-full w-2/5 bg-blue-500 transition-transform duration-300 ease-in-out ${
           menuAberto ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <ul className="md:hidden  ">
+        <ul className="md:hidden">
           {opcoes.map((e) => (
             <li
-              key={e}
-              onClick={() => setOpcaoEscolhida(e)}
-              className="cursor-pointer hover:bg-blue-800 p-2 rounded "
+              key={e.nome}
+              onClick={() => {
+                setPaginaAtual(e.valor);
+                setMenuAberto(false);
+              }}
+              className=" hover:bg-blue-800 p-2 rounded "
             >
-              {e}
+              {e.nome}
             </li>
           ))}
         </ul>{" "}
@@ -53,7 +54,7 @@ function Button() {
         >
           Voltar
         </button>
-      </div>
+      </div>{" "}
     </>
   );
 }

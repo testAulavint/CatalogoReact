@@ -7,9 +7,14 @@ function App() {
   //uso do usestate para variaveis controlaveis
   const [vitrine, setVitrine] = useState([]); //mostrar em tela
   const [loading, setLoading] = useState(true); //mostrar em tela
+  const [paginaAtual, setPaginaAtual] = useState("home");
 
   const [name, setName] = useState(""); //usestate para uso de formulario
   const [price, setPrice] = useState(""); //usestate para uso de formulario
+
+  function fecharFormulario() {
+    setPaginaAtual("home");
+  }
 
   async function carregarProdutos() {
     try {
@@ -66,7 +71,17 @@ function App() {
   }; //fechamento do evento de clique
   return (
     <>
-      <Header />
+      <Header setPaginaAtual={setPaginaAtual} />
+      {paginaAtual === "registrar" && (
+        <ProdCadaster
+          hendlersubmit={hendlersubmit}
+          name={name}
+          setName={setName}
+          price={price}
+          setPrice={setPrice}
+          onCancelar={fecharFormulario}
+        />
+      )}
       {loading ? "Carregando..." : carregarProdutos}
       <ul>
         {vitrine.map((e) => (
@@ -78,13 +93,6 @@ function App() {
           />
         ))}
       </ul>
-      <ProdCadaster
-        hendlersubmit={hendlersubmit}
-        name={name}
-        price={price}
-        setName={setName}
-        setPrice={setPrice}
-      />
     </>
   );
 }

@@ -17,10 +17,7 @@ function Button({ setPaginaAtual, openOrCloseMenu }) {
 
   return (
     <>
-      <button
-        onClick={abrirOuFecharMenu}
-        className="md:hidden   text-3xl w-4 "
-      >
+      <button onClick={abrirOuFecharMenu} className="md:hidden   text-3xl w-4 ">
         <img src="../public/img/menu (1).png" alt="" />
       </button>
       <div

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import ProdCadaster from "./components/form.jsx";
 import ViewTela from "./components/mostrarTela.jsx";
 import Header from "./components/header.jsx";
+import CenterForm from "./components/formularioCEnter.jsx";
 
 function App() {
   //uso do usestate para variaveis controlaveis
@@ -11,7 +12,7 @@ function App() {
 
   const [name, setName] = useState(""); //usestate para uso de formulario
   const [price, setPrice] = useState(""); //usestate para uso de formulario
-
+  const [details, setDetails] = useState("");
   function fecharFormulario() {
     setPaginaAtual("home");
   }
@@ -52,6 +53,7 @@ function App() {
     const produto = {
       nome: name,
       preco: price,
+      descricao: details,
     }; //criando o objeto
 
     const resposta = await fetch("http://localhost:3000/produtos", {
@@ -79,20 +81,26 @@ function App() {
           setName={setName}
           price={price}
           setPrice={setPrice}
+          details={details}
+          setDetails={setDetails}
           onCancelar={fecharFormulario}
         />
       )}
-      {loading ? "Carregando..." : carregarProdutos}
-      <ul>
-        {vitrine.map((e) => (
-          <ViewTela
-            key={e.id}
-            nome={e.nome}
-            preco={e.preco}
-            onDelete={() => deletar(e.id)}
-          />
-        ))}
-      </ul>
+      {loading ? (
+        "Carregando..."
+      ) : (
+        <div className="mt-2.5 flex flex-col gap-y-2.5 sm:grid grid-cols-2 sm:mt-10 lg:grid lg:grid-cols-3 xl:grid xl:grid-cols-4">
+          {vitrine.map((e) => (
+            <ViewTela
+              key={e.id}
+              nome={e.nome}
+              preco={e.preco}
+              description={e.descricao}
+              onDelete={() => deletar(e.id)}
+            />
+          ))}
+        </div>
+      )}
     </>
   );
 }

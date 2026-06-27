@@ -3,6 +3,10 @@ import Button from "./menu";
 import ProdCadaster from "./form";
 
 function Header({ setPaginaAtual }) {
+  const opcoes = [
+    { nome: "Home", valor: "home" },
+    { nome: "Registar Produto", valor: "registrar" },
+  ];
   return (
     <>
       <header className="w-full bg-blue-600 h-14  ">
@@ -12,13 +16,9 @@ function Header({ setPaginaAtual }) {
         </div>
         <nav className="w-1/2 mx-auto my-0 flex justify-center">
           <ul className=" gap-x-4 hidden sm:flex text-xs">
-            <li className="">
-              <a href="#">Produtos</a>
-            </li>
-
-            <li>
-              <a href="#">Registar</a>
-            </li>
+            {opcoes.map((e) => (
+              <li key={e.nome} onClick={() => setPaginaAtual(e.valor)}>{e.nome}</li>
+            ))}
           </ul>
         </nav>
       </header>

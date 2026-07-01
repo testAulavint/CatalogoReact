@@ -19,7 +19,9 @@ function App() {
 
   async function carregarProdutos() {
     try {
-      const resposta = await fetch("http://localhost:3000/produtos");
+      const resposta = await fetch(
+        "https://crudcrud.com/api/24bb90590d1547f682f9ae118c52a855/produtos",
+      );
       const dados = await resposta.json();
 
       if (!dados) {
@@ -40,11 +42,14 @@ function App() {
   }, []);
 
   async function deletar(id) {
-    await fetch(`http://localhost:3000/produtos/${id}`, {
-      method: "DELETE",
-    });
+    await fetch(
+      `https://crudcrud.com/api/24bb90590d1547f682f9ae118c52a855/produtos/${id}`,
+      {
+        method: "DELETE",
+      },
+    );
 
-    setVitrine((produtos) => produtos.filter((produto) => produto.id !== id)); //função de delete
+    setVitrine((produtos) => produtos.filter((produto) => produto._id !== id)); //função de delete
   }
 
   const hendlersubmit = async (e) => {
@@ -56,14 +61,17 @@ function App() {
       descricao: details,
     }; //criando o objeto
 
-    const resposta = await fetch("http://localhost:3000/produtos", {
-      method: "POST",
+    const resposta = await fetch(
+      "https://crudcrud.com/api/24bb90590d1547f682f9ae118c52a855/produtos",
+      {
+        method: "POST",
 
-      headers: {
-        "Content-Type": "application/json",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(produto),
       },
-      body: JSON.stringify(produto),
-    });
+    );
 
     const produtoCriado = await resposta.json();
 
@@ -92,11 +100,11 @@ function App() {
         <div className="mt-2.5 flex flex-col gap-y-2.5 sm:grid grid-cols-2 sm:mt-10 lg:grid lg:grid-cols-3 xl:grid xl:grid-cols-4">
           {vitrine.map((e) => (
             <ViewTela
-              key={e.id}
+              key={e._id}
               nome={e.nome}
               preco={e.preco}
               description={e.descricao}
-              onDelete={() => deletar(e.id)}
+              onDelete={() => deletar(e._id)}
             />
           ))}
         </div>
